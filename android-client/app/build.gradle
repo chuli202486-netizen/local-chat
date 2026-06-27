@@ -1,0 +1,35 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.localchat.mobile"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.localchat.mobile"
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName "0.1.0"
+
+        // Android emulator uses 10.0.2.2 to access the development computer.
+        // For a real phone on the same Wi-Fi, change this to your PC IP, such as http://192.168.0.4:3002
+        buildConfigField "String", "CHAT_BASE_URL", "\"http://10.0.2.2:3002\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation("io.socket:socket.io-client:2.1.2") {
+        exclude group: "org.json", module: "json"
+    }
+}

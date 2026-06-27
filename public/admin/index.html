@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>聊天后台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <section id="adminAuth" class="auth-shell">
+      <div class="auth-card">
+        <div class="auth-art">
+          <h1>管理后台</h1>
+          <p>管理用户、消息、动态、群聊、系统设置和本地数据备份。</p>
+        </div>
+        <div class="auth-panel">
+          <form id="adminLoginForm" class="field-stack">
+            <input name="username" placeholder="管理员账号" value="admin" required />
+            <input name="password" type="password" placeholder="密码" required />
+            <button class="primary-button" type="submit">登录后台</button>
+            <a class="ghost-button" href="/app.html">进入聊天</a>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="adminShell" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="profile-strip">
+          <div id="adminAvatar" class="avatar">管</div>
+          <div class="profile-meta">
+            <div id="adminName" class="profile-name">管理员</div>
+            <div class="profile-sub">后台控制台</div>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="nav-item active" data-admin-view="dashboard">统计</button>
+          <button class="nav-item" data-admin-view="users">用户</button>
+          <button class="nav-item" data-admin-view="messages">记录</button>
+          <button class="nav-item" data-admin-view="moments">动态</button>
+          <button class="nav-item" data-admin-view="groups">群聊</button>
+          <button class="nav-item" data-admin-view="settings">设置</button>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <h2 id="adminTitle">统计</h2>
+          <div class="top-tabs">
+            <a class="ghost-button" href="/app.html">聊天</a>
+            <button id="adminLogoutBtn" class="ghost-button">退出</button>
+          </div>
+        </header>
+
+        <section id="dashboardAdminView" class="view">
+          <form class="date-filter" data-date-filter="dashboard">
+            <input name="from" type="date" aria-label="开始日期" />
+            <input name="to" type="date" aria-label="结束日期" />
+            <button class="small-button" type="submit">筛选</button>
+            <button class="ghost-button" type="button" data-reset-date="dashboard">重置</button>
+          </form>
+          <div id="statsGrid" class="grid cols-4"></div>
+        </section>
+
+        <section id="usersAdminView" class="view hidden">
+          <form class="date-filter" data-date-filter="users">
+            <input name="from" type="date" aria-label="开始日期" />
+            <input name="to" type="date" aria-label="结束日期" />
+            <button class="small-button" type="submit">筛选</button>
+            <button class="ghost-button" type="button" data-reset-date="users">重置</button>
+          </form>
+          <div class="data-card">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>用户</th>
+                  <th>角色</th>
+                  <th>状态</th>
+                  <th>注册时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsers"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="messagesAdminView" class="view hidden">
+          <form class="date-filter" data-date-filter="messages">
+            <input name="from" type="date" aria-label="开始日期" />
+            <input name="to" type="date" aria-label="结束日期" />
+            <button class="small-button" type="submit">筛选</button>
+            <button class="ghost-button" type="button" data-reset-date="messages">重置</button>
+          </form>
+          <div class="data-card">
+            <form id="adminMessageSearchForm" class="field-stack">
+              <input name="q" placeholder="搜索聊天记录" />
+            </form>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>发送人</th>
+                  <th>类型</th>
+                  <th>内容</th>
+                  <th>时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="adminMessages"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="momentsAdminView" class="view hidden">
+          <form class="date-filter" data-date-filter="moments">
+            <input name="from" type="date" aria-label="开始日期" />
+            <input name="to" type="date" aria-label="结束日期" />
+            <button class="small-button" type="submit">筛选</button>
+            <button class="ghost-button" type="button" data-reset-date="moments">重置</button>
+          </form>
+          <div id="adminMoments" class="grid"></div>
+        </section>
+
+        <section id="groupsAdminView" class="view hidden">
+          <form class="date-filter" data-date-filter="groups">
+            <input name="from" type="date" aria-label="开始日期" />
+            <input name="to" type="date" aria-label="结束日期" />
+            <button class="small-button" type="submit">筛选</button>
+            <button class="ghost-button" type="button" data-reset-date="groups">重置</button>
+          </form>
+          <div class="data-card">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>群名称</th>
+                  <th>公告</th>
+                  <th>成员数</th>
+                  <th>创建时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="adminGroups"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="settingsAdminView" class="view hidden">
+          <form class="date-filter" data-date-filter="settings">
+            <input name="from" type="date" aria-label="开始日期" />
+            <input name="to" type="date" aria-label="结束日期" />
+            <button class="small-button" type="submit">筛选</button>
+            <button class="ghost-button" type="button" data-reset-date="settings">重置</button>
+          </form>
+          <div class="grid cols-2">
+            <div class="data-card">
+              <h3>系统设置</h3>
+              <form id="adminSettingsForm" class="field-stack">
+                <input name="appName" placeholder="软件名称" />
+                <label><input name="registrationOpen" type="checkbox" /> 开放注册</label>
+                <button class="primary-button" type="submit">保存</button>
+              </form>
+            </div>
+            <div class="data-card">
+              <h3>数据备份</h3>
+              <button id="backupBtn" class="primary-button">下载备份</button>
+            </div>
+            <div class="data-card">
+              <h3>设置变更记录</h3>
+              <div id="adminSettingsLogs" class="grid"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </section>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/admin/admin.js"></script>
+  </body>
+</html>

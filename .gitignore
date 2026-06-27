@@ -1,0 +1,22 @@
+node_modules/
+server/data/*.json
+public/uploads/
+.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.codex-dev-server*.log
+
+# Android local/build files
+android-client/local.properties
+android-client/.gradle/
+android-client/build/
+android-client/app/build/
+
+# IDE/system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

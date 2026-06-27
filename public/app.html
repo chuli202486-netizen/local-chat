@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>本地聊天</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <section id="authShell" class="auth-shell">
+      <div class="auth-card">
+        <div class="auth-art">
+          <h1>本地聊天</h1>
+          <p>网页端先跑通账号、好友、单聊、群聊、动态和通知，后续再接 Android App。</p>
+        </div>
+        <div class="auth-panel">
+          <div class="tabs">
+            <button class="tab active" data-auth-tab="login">登录</button>
+            <button class="tab" data-auth-tab="register">注册</button>
+          </div>
+          <form id="loginForm" class="field-stack">
+            <input name="username" placeholder="账号" autocomplete="username" required />
+            <input name="password" type="password" placeholder="密码" autocomplete="current-password" required />
+            <button class="primary-button" type="submit">登录</button>
+          </form>
+          <form id="registerForm" class="field-stack hidden">
+            <input name="username" placeholder="账号" autocomplete="username" required />
+            <input name="nickname" placeholder="昵称" required />
+            <input name="password" type="password" placeholder="密码，至少 6 位" autocomplete="new-password" required />
+            <button class="primary-button" type="submit">注册</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="appShell" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="profile-strip">
+          <div id="myAvatar" class="avatar"></div>
+          <div class="profile-meta">
+            <div id="myName" class="profile-name"></div>
+            <div id="myStatus" class="profile-sub"></div>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="nav-item active" data-view="chat">聊天 <span id="unreadBadge" class="badge hidden">0</span></button>
+          <button class="nav-item" data-view="contacts">联系人</button>
+          <button class="nav-item" data-view="groups">群聊</button>
+          <button class="nav-item" data-view="moments">动态</button>
+          <button class="nav-item" data-view="notice">通知</button>
+          <button class="nav-item" data-view="search">搜索</button>
+          <button class="nav-item" data-view="settings">设置</button>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <h2 id="viewTitle">聊天</h2>
+          <div class="top-tabs">
+            <a class="ghost-button" href="/admin/" target="_blank">后台</a>
+            <button id="logoutBtn" class="ghost-button">退出</button>
+          </div>
+        </header>
+
+        <section id="chatView" class="view">
+          <div class="two-pane">
+            <div id="conversationList" class="list-panel"></div>
+            <div class="content-panel">
+              <div class="panel-title">
+                <strong id="chatTitle">请选择一个好友或群聊</strong>
+                <span id="chatSubtitle" class="muted"></span>
+                <div class="chat-actions">
+                  <button id="profileBtn" class="small-button" type="button">资料</button>
+                  <button id="pinChatBtn" class="small-button" type="button">置顶</button>
+                  <button id="muteChatBtn" class="small-button" type="button">免打扰</button>
+                  <button id="hideChatBtn" class="small-button" type="button">删除会话</button>
+                </div>
+              </div>
+              <div id="messageList" class="message-list"></div>
+              <div id="emojiRow" class="emoji-row hidden"></div>
+              <div id="replyBar" class="reply-bar hidden">
+                <span id="replyText"></span>
+                <button id="cancelReplyBtn" class="small-button" type="button">取消</button>
+              </div>
+              <form id="messageForm" class="composer">
+                <button id="emojiBtn" class="icon-button" type="button" title="表情">☺</button>
+                <input id="messageInput" placeholder="输入消息" autocomplete="off" />
+                <label class="ghost-button">
+                  图片
+                  <input id="imageInput" class="hidden" type="file" accept="image/*" />
+                </label>
+                <button class="primary-button" type="submit">发送</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section id="contactsView" class="view hidden">
+          <div class="grid cols-2">
+            <div class="data-card">
+              <h3>搜索用户</h3>
+              <form id="userSearchForm" class="field-stack">
+                <input name="q" placeholder="账号或昵称" />
+                <button class="primary-button" type="submit">搜索</button>
+              </form>
+              <div id="userSearchResults" class="grid"></div>
+            </div>
+            <div class="data-card">
+              <h3>好友申请</h3>
+              <div id="friendRequests" class="grid"></div>
+            </div>
+            <div class="data-card">
+              <h3>好友列表</h3>
+              <div id="friendList" class="grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="groupsView" class="view hidden">
+          <div class="grid cols-2">
+            <div class="data-card">
+              <h3>创建群聊</h3>
+              <form id="groupForm" class="field-stack">
+                <input name="name" placeholder="群名称" required />
+                <textarea name="announcement" placeholder="群公告"></textarea>
+                <select name="memberIds" multiple size="6"></select>
+                <button class="primary-button" type="submit">创建</button>
+              </form>
+            </div>
+            <div class="data-card">
+              <h3>我的群聊</h3>
+              <div id="groupList" class="grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="momentsView" class="view hidden">
+          <div class="moments-shell">
+            <div class="moments-toolbar">
+              <strong>好友动态</strong>
+              <button id="openMomentComposerBtn" class="icon-button moment-add-button" type="button" title="发布动态" aria-controls="momentComposer" aria-expanded="false">+</button>
+            </div>
+            <div id="momentComposer" class="compose-panel data-card hidden">
+              <form id="momentForm" class="field-stack">
+                <textarea name="content" placeholder="发布动态"></textarea>
+                <input name="imageUrls" placeholder="图片地址，多个用逗号隔开" />
+                <input name="images" type="file" accept="image/*" multiple />
+                <select name="visibility">
+                  <option value="friends">好友可见</option>
+                  <option value="private">仅自己可见</option>
+                </select>
+                <div class="form-actions">
+                  <button class="primary-button" type="submit">发布</button>
+                  <button id="cancelMomentComposerBtn" class="ghost-button" type="button">取消</button>
+                </div>
+              </form>
+            </div>
+            <div id="momentList" class="grid moment-list"></div>
+          </div>
+        </section>
+
+        <section id="noticeView" class="view hidden">
+          <div class="data-card">
+            <div class="panel-title">
+              <strong>通知</strong>
+              <button id="readAllBtn" class="small-button">全部已读</button>
+            </div>
+            <div id="notificationList" class="grid"></div>
+          </div>
+        </section>
+
+        <section id="searchView" class="view hidden">
+          <div class="data-card">
+            <form id="globalSearchForm" class="field-stack">
+              <input name="q" placeholder="搜索好友、聊天记录、群聊、动态" />
+              <button class="primary-button" type="submit">搜索</button>
+            </form>
+            <div id="globalSearchResults" class="grid"></div>
+          </div>
+        </section>
+
+        <section id="settingsView" class="view hidden">
+          <div class="grid cols-2">
+            <div class="data-card">
+              <h3>个人信息</h3>
+              <form id="profileForm" class="field-stack">
+                <div class="avatar-uploader">
+                  <div id="profileAvatarPreview" class="avatar avatar-large"></div>
+                  <div class="field-stack">
+                    <label class="ghost-button">
+                      上传头像
+                      <input name="avatarFile" class="hidden" type="file" accept="image/*" />
+                    </label>
+                    <p class="muted">支持本地图片上传，保存后会显示在聊天头像中。</p>
+                  </div>
+                </div>
+                <input name="nickname" placeholder="昵称" />
+                <input name="avatarUrl" placeholder="头像图片地址" />
+                <input name="signature" placeholder="个性签名" />
+                <textarea name="bio" placeholder="个人资料"></textarea>
+                <label><input name="allowSearch" type="checkbox" /> 允许被搜索</label>
+                <label><input name="showOnline" type="checkbox" /> 显示在线状态</label>
+                <label><input name="doNotDisturb" type="checkbox" /> 消息免打扰</label>
+                <button class="primary-button" type="submit">保存</button>
+              </form>
+            </div>
+            <div class="data-card">
+              <h3>修改密码</h3>
+              <form id="passwordForm" class="field-stack">
+                <input name="oldPassword" type="password" placeholder="原密码" required />
+                <input name="newPassword" type="password" placeholder="新密码" required />
+                <button class="primary-button" type="submit">修改</button>
+              </form>
+              <button id="clearCacheBtn" class="ghost-button" type="button">清理本地缓存</button>
+              <p class="muted">本地聊天 v0.1.0</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </section>
+
+    <div id="toast" class="toast hidden"></div>
+    <div id="imagePreview" class="modal hidden">
+      <button class="modal-close" type="button" data-close-modal>×</button>
+      <img id="previewImage" alt="图片预览" />
+    </div>
+    <div id="profileModal" class="modal hidden">
+      <div class="modal-card">
+        <button class="modal-close" type="button" data-close-modal>×</button>
+        <div id="profileModalBody"></div>
+      </div>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
